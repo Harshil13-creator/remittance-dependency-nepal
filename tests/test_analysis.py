@@ -43,3 +43,13 @@ class TestRemittanceShockScenario:
     def test_rejects_out_of_range_shock(self, bad_shock):
         with pytest.raises(ValueError):
             remittance_shock_scenario(26.0, bad_shock)
+
+    @pytest.mark.parametrize("baseline", [-1, float("nan"), float("inf")])
+    def test_rejects_invalid_baseline(self, baseline):
+        with pytest.raises(ValueError):
+            remittance_shock_scenario(baseline, 25)
+
+    @pytest.mark.parametrize("shock", [float("nan"), float("inf")])
+    def test_rejects_nonfinite_shock(self, shock):
+        with pytest.raises(ValueError):
+            remittance_shock_scenario(26, shock)

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare Nepal’s remittance dependence with four peer economies and explore a simple remittance shock scenario using saved World Bank data.">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Nepal & the money sent home · Harshil Mohpal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%232d5946'/%3E%3Ctext x='10' y='29' font-size='28' fill='white'%3En%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><a href="https://github.com/Harshil13-creator">Harshil Mohpal</a><span>Research notes <span class="slash">/</span> 01</span></header>
+  <main id="main">
+    <div class="eyebrow">Nepal · Migration & the economy</div>
+    <h1>The money<br>sent home.</h1>
+    <p class="intro">How much does Nepal depend on remittances? A comparison with four other economies, and a look at what a fall in inflows would mean.</p>
+    <div class="byline">An independent data project <span aria-hidden="true">·</span> World Bank annual data</div>
+    <p id="load-status" role="status">Loading the saved data…</p>
+    <noscript><p>Enable JavaScript to explore the charts, or <a href="snapshot.csv">download the saved CSV</a>.</p></noscript>
+    <div id="dashboard" hidden>
+      <section class="opening" aria-labelledby="finding-title">
+        <div class="headline-number"><span id="headline-value"></span><small>of GDP in <span id="headline-year"></span></small></div>
+        <div><h2 id="finding-title">A different scale of dependence.</h2><p id="finding"></p><p class="muted">This measures remittance inflows relative to the size of the economy. It is not the share of GDP produced by remittances.</p></div>
+      </section>
+      <section class="section" aria-labelledby="compare-title">
+        <div class="section-heading"><div><span class="section-number">01 / The comparison</span><h2 id="compare-title">Same measure. Five economies.</h2></div><label class="select-label">Comparison year <select id="year"></select></label></div>
+        <p class="chart-caption">Personal remittances received, as a percentage of GDP</p>
+        <div id="bars" class="bars"></div>
+        <p class="note">All five values refer to the selected year. Bar lengths use a shared scale.</p>
+      </section>
+      <section class="section" aria-labelledby="trend-title">
+        <div class="section-heading"><div><span class="section-number">02 / Over time</span><h2 id="trend-title">How the gap developed.</h2></div><label class="select-label">Show from <select id="start-year"><option value="2000">2000</option><option value="2010">2010</option><option value="2020">2020</option></select></label></div>
+        <p class="chart-caption">Remittances as % of GDP · annual observations</p>
+        <div id="legend" class="legend" aria-label="Chart legend"></div>
+        <svg id="trend" viewBox="0 0 960 340" role="img" aria-labelledby="trend-svg-title trend-svg-desc"></svg>
+        <details><summary>View the chart data</summary><div class="table-scroll"><table id="history-table"></table></div></details>
+      </section>
+      <section class="section scenario" aria-labelledby="scenario-title">
+        <span class="section-number">03 / A simple scenario</span><h2 id="scenario-title">What if less money came home?</h2>
+        <p>This holds GDP fixed and reduces Nepal’s remittance inflows by the percentage you choose. The baseline uses <span id="scenario-year"></span> data.</p>
+        <label class="slider-heading" for="shock">Fall in remittance inflows <output id="shock-value" for="shock">25%</output></label>
+        <input id="shock" type="range" min="0" max="100" step="1" value="25">
+        <div class="range-labels" aria-hidden="true"><span>No change</span><span>All inflows lost</span></div>
+        <div class="scenario-results" aria-live="polite" aria-atomic="true"><div><strong id="loss"></strong><span>GDP percentage points in lost inflows</span></div><div><strong id="remaining"></strong><span>remaining remittances, as % of GDP</span></div></div>
+        <p class="note">Calculation: remittances / GDP × fall in inflows. This is an income exposure calculation, not a forecast of GDP decline. It does not model changes in spending, imports, exchange rates, or GDP.</p>
+      </section>
+      <section class="section methodology" aria-labelledby="source-title"><span class="section-number">Notes & sources</span><h2 id="source-title">What sits behind the numbers.</h2>
+        <div class="notes-grid"><div><h3>The data</h3><p>World Bank indicator <a href="https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS">BX.TRF.PWKR.DT.GD.ZS</a>: personal remittances received (% of GDP). Values are rounded for display; calculations use the saved precision.</p><p id="snapshot-note"></p><a href="snapshot.csv" download>Download the snapshot (CSV) ↗</a></div><div><h3>The choice of peers</h3><p>Bangladesh, India, the Philippines, and Sri Lanka also receive substantial remittances from workers abroad. They provide useful context, though their economies and migration patterns differ.</p><h3>What this cannot tell us</h3><p>Annual aggregates hide differences between households. A higher ratio alone does not explain the causes of migration or measure the benefits and costs of working abroad. Historical values may be revised by the source.</p></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><span>Built by Harshil Mohpal</span><a href="https://github.com/Harshil13-creator/remittance-dependency-nepal">Code & methodology ↗</a></footer>
+</body>
+</html>

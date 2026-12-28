@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import math
 import pandas as pd
 
 
@@ -33,7 +34,9 @@ def remittance_shock_scenario(
     slowdown) costs directly, in GDP percentage points. Doesn't model second-round effects
     like reduced spending dragging GDP down further, so it's answering "how much income
     disappears" not "what happens to GDP growth next year"."""
-    if not 0 <= shock_pct_drop <= 100:
+    if not math.isfinite(latest_remittance_pct_gdp) or latest_remittance_pct_gdp < 0:
+        raise ValueError("latest_remittance_pct_gdp must be finite and nonnegative")
+    if not math.isfinite(shock_pct_drop) or not 0 <= shock_pct_drop <= 100:
         raise ValueError("shock_pct_drop must be between 0 and 100")
 
     direct_gdp_points_lost = latest_remittance_pct_gdp * (shock_pct_drop / 100)

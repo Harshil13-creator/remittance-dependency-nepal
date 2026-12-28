@@ -47,3 +47,14 @@ def test_fetch_many_queries_each_country(mock_get):
 
     assert set(result.keys()) == {"NPL", "IND"}
     assert mock_get.call_count == 2
+
+
+@patch("src.fetch_worldbank.requests.get")
+def test_fetch_indicator_follows_pagination(mock_get):
+    mock_get.side_effect = [
+        _mock_response([{"pages": 2}, [{"date": "2025", "value": 32.3}]]),
+        _mock_response([{"pages": 2}, [{"date": "2024", "value": 26.0}]]),
+    ]
+    result = fetch_indicator("NPL", "X", per_page=1)
+    assert [r["date"] for r in result] == ["2024", "2025"]
+    assert mock_get.call_args_list[1].kwargs["params"]["page"] == 2

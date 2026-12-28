@@ -18,14 +18,23 @@ def fetch_indicator(country_iso3: str, indicator: str, per_page: int = 200) -> l
     """Gets every available year for one country/indicator pair, oldest first,
     skipping years with no value reported."""
     url = BASE_URL.format(country=country_iso3, indicator=indicator)
-    resp = requests.get(url, params={"format": "json", "per_page": per_page}, timeout=15)
-    resp.raise_for_status()
-    payload = resp.json()
-
-    if not isinstance(payload, list) or len(payload) < 2:
-        raise ValueError(f"Unexpected World Bank API response shape for {country_iso3}/{indicator}")
-
-    records = payload[1] or []
+    if not isinstance(per_page, int) or isinstance(per_page, bool) or per_page <= 0:
+        raise ValueError("per_page must be a positive integer")
+    records = []
+    page = 1
+    while True:
+        resp = requests.get(url, params={"format": "json", "per_page": per_page, "page": page}, timeout=15)
+        resp.raise_for_status()
+        payload = resp.json()
+        if (not isinstance(payload, list) or len(payload) != 2 or
+                not isinstance(payload[0], dict) or
+                (payload[1] is not None and not isinstance(payload[1], list))):
+            raise ValueError(f"Unexpected World Bank API response shape for {country_iso3}/{indicator}")
+        records.extend(payload[1] or [])
+        pages = int(payload[0].get("pages", 1))
+        if page >= pages:
+            break
+        page += 1
     clean = [r for r in records if r.get("value") is not None]
     clean.sort(key=lambda r: r["date"])
     return clean
