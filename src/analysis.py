@@ -1,7 +1,5 @@
-"""
-Core analysis: how exposed is Nepal's economy to a remittance shock, and how does that
-exposure compare to peer labor-exporting economies.
-"""
+# How exposed is Nepal's economy to a remittance shock, and how does that compare
+# to other labor-exporting economies.
 
 from __future__ import annotations
 
@@ -31,15 +29,10 @@ def remittance_shock_scenario(
     latest_remittance_pct_gdp: float,
     shock_pct_drop: float,
 ) -> dict:
-    """
-    Estimates the direct GDP-share impact of a shock to remittance inflows (e.g. a Gulf
-    labor-market slowdown cutting inflows by `shock_pct_drop`%).
-
-    This is a first-order estimate only: it does not model second-round effects (reduced
-    consumption spending further depressing GDP, exchange-rate effects, etc.) — it answers
-    "how many GDP-percentage-points of income disappear directly", not "what happens to GDP
-    growth next year".
-    """
+    """Rough estimate of what a drop in remittance inflows (say, a Gulf labor market
+    slowdown) costs directly, in GDP percentage points. Doesn't model second-round effects
+    like reduced spending dragging GDP down further, so it's answering "how much income
+    disappears" not "what happens to GDP growth next year"."""
     if not 0 <= shock_pct_drop <= 100:
         raise ValueError("shock_pct_drop must be between 0 and 100")
 

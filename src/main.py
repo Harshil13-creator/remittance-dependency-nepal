@@ -1,11 +1,9 @@
-"""
-CLI entry point: fetches live remittance-dependency data for Nepal and peer labor-exporting
-economies from the World Bank Open Data API, prints a comparison, and runs a shock scenario.
-
-Usage:
-    python -m src.main
-    python -m src.main --shock 30     # model a 30% drop in remittance inflows
-"""
+# Fetches remittance-dependency data for Nepal + peer economies from World Bank, prints
+# a comparison table, and runs a shock scenario.
+#
+# usage:
+#   python -m src.main
+#   python -m src.main --shock 30   (model a 30% drop in remittance inflows)
 
 from __future__ import annotations
 
@@ -30,8 +28,8 @@ COUNTRIES = {
 
 
 def snapshot_raw_data(raw: dict[str, list[dict]], out_dir: str) -> str:
-    """Saves the raw API response to data/ with a timestamp, so every number in any report
-    is traceable back to exactly what the API returned and when."""
+    """Dumps the raw API response to data/ with a timestamp so I can trace any
+    number back to exactly what the API returned."""
     os.makedirs(out_dir, exist_ok=True)
     timestamp = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
     path = os.path.join(out_dir, f"remittance_pct_gdp_{timestamp}.csv")
@@ -47,7 +45,7 @@ def snapshot_raw_data(raw: dict[str, list[dict]], out_dir: str) -> str:
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Remittance dependency: Nepal vs. peer economies")
     parser.add_argument("--shock", type=float, default=20.0, help="Percent drop in remittance inflows to model (default: 20)")
     parser.add_argument("--no-snapshot", action="store_true", help="Skip saving a dated CSV snapshot to data/")
     args = parser.parse_args()
@@ -65,7 +63,7 @@ def main():
     print(f"\nLatest Nepal figure: {latest_nepal:.1f}% of GDP (year {latest_year})\n")
 
     scenario = remittance_shock_scenario(latest_nepal, args.shock)
-    print(f"Scenario — a {args.shock:.0f}% drop in remittance inflows:")
+    print(f"Scenario: a {args.shock:.0f}% drop in remittance inflows")
     for k, v in scenario.items():
         print(f"  {k}: {v}")
 
